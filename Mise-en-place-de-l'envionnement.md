@@ -1,6 +1,4 @@
-# Pour mettre en place l’environnement du TP :
-
-Vous pouvez utiliser Powershell en mode admin
+_Vous pouvez utiliser Powershell en mode admin_
 
 ## Installer Chocolatey :
 
