@@ -1,6 +1,3 @@
-
-# Utilisation du provider Docker avec Terraform
-
 ## Préparer l'environnement Terraform
 
 Créez un répertoire pour votre projet Terraform :
