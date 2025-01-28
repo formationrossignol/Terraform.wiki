@@ -1,14 +1,10 @@
-### Pré-requis
-
+## Pré-requis
 Cluster Kubernetes fonctionnel : Utilisez Minikube, Kind, ou un cluster réel.
-
 Helm installé : Installation de Helm.
-
 kubectl installé : Installation de kubectl.
 
 ## Configuration initiale
-
-Vérifiez l'accès à votre cluster Kubernetes avec kubectl :
+Vérifiez l'accès à votre cluster Kubernetes avec kubectl
 
 kubectl cluster-info
 
