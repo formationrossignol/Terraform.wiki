@@ -1,5 +1,3 @@
-# Utilisation de Kubernetes in Docker (Kind):
-
 ## Créer un cluster
 ```bash
 kind create cluster --name <nom_du_cluster>
