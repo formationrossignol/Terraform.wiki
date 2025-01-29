@@ -1,9 +1,6 @@
-
-# 🏆 Timeline des Challenges Terraform (Sans Cloud Public - 2000 pts Ajustés)
-
 ```mermaid
 timeline
-    title 📌 Timeline des Challenges Terraform (Sans Cloud Public - Points Ajustés)
+    title 📌 Timeline des Challenges Terraform
 
     section 🟢 Facile (400 pts)
       🔹 Initialiser un projet Terraform ➝ [Démarrer un projet] : 80 pts
