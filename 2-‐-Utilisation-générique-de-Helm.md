@@ -70,11 +70,11 @@ Cela génère une structure de base
 ```
 my-chart/
 
-├── Chart.yaml        # Métadonnées du chart
+├── Chart.yaml
 
-├── values.yaml       # Valeurs par défaut
+├── values.yaml
 
-├── templates/        # Modèles Kubernetes (fichiers YAML)
+├── templates/
 
     ├── deployment.yaml
 
