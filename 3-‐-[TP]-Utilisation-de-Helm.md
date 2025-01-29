@@ -1,81 +1,91 @@
 ## Pré-requis
-Cluster Kubernetes fonctionnel : Utilisez Minikube, Kind, ou un cluster réel.
-Helm installé : Installation de Helm.
-kubectl installé : Installation de kubectl.
+
+- **Cluster Kubernetes fonctionnel** : Utilisez Minikube, Kind, ou un cluster réel.
+- **Helm installé** : Installation de Helm.
+- **kubectl installé** : Installation de kubectl.
 
 ## Configuration initiale
-Vérifiez l'accès à votre cluster Kubernetes avec kubectl
 
+Vérifiez l'accès à votre cluster Kubernetes avec `kubectl`
+```bash
 kubectl cluster-info
+```
 
-Installez Helm et vérifiez la version :
-
+Installez Helm et vérifiez la version
+```bash
 helm version
+```
 
-Ajoutez un dépôt Helm, par exemple Bitnami :
-
+Ajoutez un dépôt Helm, par exemple Bitnami
+```bash
 helm repo add bitnami https://charts.bitnami.com/bitnami
-
 helm repo update
+```
 
 ## Installation d'un chart Helm
 
-Installez l'application Nginx à partir du dépôt Bitnami :
+Installez l'application Nginx à partir du dépôt Bitnami
+```bash
+helm install my-nginx bitnami/nginx --namespace nginx --create-namespace
+```
 
-helm install my-nginx bitnami/nginx –namespace nginx --create-namespace
+Vérifiez que l'application est déployée
+```bash
+kubectl get pods --namespace nginx
+kubectl get services --namespace nginx
+```
 
-Vérifiez que l'application est déployée :
-
-kubectl get pods –namespace nginx
-
-kubectl get services –namespace nginx
-
-Listez les releases Helm installées :
-
+Listez les releases Helm installées
+```bash
 helm list
-
-Question : Quelle est la différence entre un pod et une release Helm ?
-
+```
 ## Personnalisation d'une installation
 
-Consultez les valeurs par défaut du chart Nginx :
-
+Consultez les valeurs par défaut du chart Nginx
+```bash
 helm show values bitnami/nginx > nginx-default-values.yaml
+```
 
-Modifiez quelques paramètres : Créez un fichier custom-values.yaml avec le contenu suivant :
+Modifiez quelques paramètres : Créez un fichier `custom-values.yaml` avec le contenu suivant 
 
+```yaml
 replicaCount: 2
 
 service:
+  type: LoadBalancer
+```
 
-type: LoadBalancer
-
-Mettez à jour votre release avec ces valeurs :
-
+Mettez à jour votre release avec ces valeurs
+```bash
 helm upgrade my-nginx bitnami/nginx -f custom-values.yaml
+```
 
-Vérifiez que les modifications ont été appliquées :
-
-kubectl get pods –namespace nginx
-
-kubectl get services –namespace nginx
+Vérifiez que les modifications ont été appliquées
+```bash
+kubectl get pods --namespace nginx
+kubectl get services --namespace nginx
+```
 
 ## Rollback d'une version
 
-Revenez à une version précédente :
-
+Revenez à une version précédente
+```bash
 helm rollback my-nginx 1
+```
 
-Vérifiez l'état des pods après le rollback :
-
-kubectl get pods –namespace nginx
+Vérifiez l'état des pods après le rollback
+```bash
+kubectl get pods --namespace nginx
+```
 
 ## Supprimer une release
 
-Supprimez la release déployée :
-
+Supprimez la release déployée
+```bash
 helm uninstall my-nginx
+```
 
-Vérifiez que les ressources associées ont été supprimées :
-
-kubectl get all –namespace nginx
+Vérifiez que les ressources associées ont été supprimées
+```bash
+kubectl get all --namespace nginx
+```
