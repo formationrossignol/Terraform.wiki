@@ -39,19 +39,19 @@ Initialisez Terraform :
 terraform init
 ```
 
-Appliquez la configuration pour télécharger l'image :
+Appliquez la configuration pour télécharger l'image
 ```bash
 terraform apply
 ```
 
-Vérifiez que l'image est téléchargée :
+Vérifiez que l'image est téléchargée
 ```bash
 docker images
 ```
 
 ## Créer un conteneur
 
-Ajoutez une ressource pour lancer un conteneur Nginx :
+Ajoutez une ressource pour lancer un conteneur Nginx
 
 ```hcl
 resource "docker_container" "nginx_container" {
@@ -70,26 +70,26 @@ Appliquez la configuration :
 terraform apply
 ```
 
-Vérifiez que le conteneur est lancé :
+Vérifiez que le conteneur est lancé
 ```bash
 docker ps
 ```
 
-Accédez à l'application dans un navigateur ou avec `curl` :
+Accédez à l'application dans un navigateur ou avec `curl`
 ```bash
 curl http://localhost:8080
 ```
 
 ## Ajouter un réseau Docker
 
-Ajoutez un réseau personnalisé pour votre conteneur :
+Ajoutez un réseau personnalisé pour votre conteneur
 ```hcl
 resource "docker_network" "custom_network" {
   name = "custom-network"
 }
 ```
 
-Connectez le conteneur au réseau :
+Connectez le conteneur au réseau
 ```hcl
 resource "docker_container" "nginx_container" {
   name  = "nginx-container"
@@ -111,7 +111,7 @@ Appliquez la configuration :
 terraform apply
 ```
 
-Vérifiez que le réseau est créé et associé au conteneur :
+Vérifiez que le réseau est créé et associé au conteneur
 ```bash
 docker network ls
 docker network inspect custom-network
@@ -119,14 +119,14 @@ docker network inspect custom-network
 
 ## Créer un volume Docker
 
-Ajoutez un volume pour persister les données de Nginx :
+Ajoutez un volume pour persister les données de Nginx
 ```hcl
 resource "docker_volume" "nginx_volume" {
   name = "nginx-data"
 }
 ```
 
-Montez le volume dans le conteneur :
+Montez le volume dans le conteneur
 ```hcl
 resource "docker_container" "nginx_container" {
   name  = "nginx-container"
@@ -147,8 +147,7 @@ resource "docker_container" "nginx_container" {
   }
 }
 ```
-
-Pour Windows :
+Pour Windows
 ```hcl
 resource "docker_container" "nginx_container" {
   name  = "nginx-container"
@@ -171,30 +170,30 @@ resource "docker_container" "nginx_container" {
 }
 ```
 
-Appliquez la configuration :
+Appliquez la configuration
 ```bash
 terraform apply
 ```
 
-Vérifiez que le volume est attaché :
+Vérifiez que le volume est attaché
 ```bash
 docker volume ls
 docker volume inspect nginx-data
 ```
 
-Ajoutez un fichier dans le volume pour tester la persistance :
+Ajoutez un fichier dans le volume pour tester la persistance
 ```bash
 echo "Hello Terraform!" > /var/lib/docker/volumes/nginx-data/_data/index.html
 ```
 
-Rechargez l'application dans le navigateur :
+Rechargez l'application dans le navigateur
 ```bash
 curl http://localhost:8080
 ```
 
 ## Supprimer les ressources
 
-Pour nettoyer l'environnement, supprimez toutes les ressources créées par Terraform :
+Pour nettoyer l'environnement, supprimez toutes les ressources créées par Terraform
 ```bash
 terraform destroy
 ```
