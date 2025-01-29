@@ -6,7 +6,7 @@ kind create cluster --name <nom_du_cluster>
 ```bash
 kind create cluster --config multinodes-config.yaml
 ```
-Contenu du fichier multinodes-config.yaml
+Contenu du fichier `multinodes-config.yaml`
 ```yaml
 kind: Cluster
 apiVersion: kind.x-k8s.io/v1alpha4
