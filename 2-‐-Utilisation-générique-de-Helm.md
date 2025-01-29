@@ -1,4 +1,4 @@
-## Rechercher un chart
+## Ajouter un dépôt de charts
 Helm dispose de dépôts publics contenant des charts prêts à l'emploi.
 Ajouter un dépôt (par exemple, Bitnami)
 ```bash
