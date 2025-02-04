@@ -55,9 +55,8 @@ Ajoutez une ressource pour lancer un conteneur Nginx
 
 ```hcl
 resource "docker_container" "nginx_container" {
+  image = docker_image.nginx_image.name
   name  = "nginx-container"
-  image = docker_image.nginx_image.latest
-
   ports {
     internal = 80
     external = 8080
