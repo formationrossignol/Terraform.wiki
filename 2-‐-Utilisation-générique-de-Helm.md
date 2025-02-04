@@ -2,7 +2,7 @@
 Helm dispose de dépôts publics contenant des charts prêts à l'emploi.
 Ajouter un dépôt (par exemple, Bitnami)
 ```bash
-helm repo add bitnami
+helm repo add bitnami https://charts.bitnami.com/bitnami
 helm repo update
 ```
 ## Rechercher un chart spécifique
