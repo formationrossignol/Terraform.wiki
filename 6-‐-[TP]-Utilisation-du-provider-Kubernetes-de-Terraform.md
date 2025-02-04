@@ -99,7 +99,7 @@ resource "kubernetes_pod" "demo-pod" {
       name  = "nginx"
       image = "nginx:1.21"
 
-      ports {
+      port {
         container_port = 80
       }
     }
