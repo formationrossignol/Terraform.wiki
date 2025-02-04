@@ -49,7 +49,7 @@ resource "helm_release" "nginx" {
   chart      = "bitnami/nginx"
   namespace  = "default"
   repository = "https://charts.bitnami.com/bitnami"
-  version    = "15.1.0"
+  version    = "latest"
 
   set {
     name  = "replicaCount"
