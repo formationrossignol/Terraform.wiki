@@ -2,8 +2,7 @@
 
 Créez un répertoire pour votre projet Terraform :
 ```bash
-mkdir terraform-helm-tp
-cd terraform-helm-tp
+mkdir terraform-helm-tp && cd terraform-helm-tp
 ```
 
 Initialisez un fichier `main.tf` et ajoutez le provider Helm et Kubernetes.
