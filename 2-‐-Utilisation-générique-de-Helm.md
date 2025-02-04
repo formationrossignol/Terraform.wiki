@@ -31,7 +31,7 @@ Créez un fichier values.yaml
 ```yaml
 replicaCount: 2
 service:
-type: LoadBalancer
+  type: LoadBalancer
 ```
 Puis installez le chart en utilisant ce fichier
 ```bash
