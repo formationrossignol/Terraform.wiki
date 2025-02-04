@@ -40,7 +40,7 @@ helm install my-nginx bitnami/nginx -f values.yaml
 ## Lister les releases
 Pour voir les releases installées 
 ```bash
-helm list
+helm list -A
 ```
 ## Mettre à jour une release
 Pour appliquer des modifications (comme de nouvelles valeurs) :
