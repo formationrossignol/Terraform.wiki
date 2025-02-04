@@ -46,10 +46,10 @@ Ajoutez une ressource pour déployer un chart Helm (par exemple, Nginx depuis le
 ```hcl
 resource "helm_release" "nginx" {
   name       = "nginx-release"
+  repository = "bitnami"
   chart      = "bitnami/nginx"
-  namespace  = "default"
-  repository = "https://charts.bitnami.com/bitnami"
-  version    = "latest"
+  version    = "18.3.5"
+  wait       = "false"
 
   set {
     name  = "replicaCount"
