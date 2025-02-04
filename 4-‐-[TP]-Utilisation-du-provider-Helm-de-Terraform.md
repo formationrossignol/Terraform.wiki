@@ -91,8 +91,8 @@ Ajoutez une autre valeur pour personnaliser le chart. Par exemple, ajoutez une a
 
 ```hcl
 set {
-  name  = "service.annotations.prometheus\.io/scrape"
-  value = "true"
+    name  = "service.annotations.prometheus\\.io/scrape"
+    value = "\"true\""
 }
 ```
 
