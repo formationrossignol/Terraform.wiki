@@ -23,3 +23,9 @@ choco install kind
 ```bash
 choco install kubernetes-helm
 ```
+
+##  Installer k9s
+
+```bash
+choco install k9s
+```
