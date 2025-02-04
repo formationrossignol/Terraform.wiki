@@ -29,7 +29,7 @@ Ajoutez une ressource pour télécharger une image Docker :
 
 ```hcl
 resource "docker_image" "nginx_image" {
-  name         = "nginx:latest"
+  name         = "nginx:stable"
   keep_locally = true
 }
 ```
