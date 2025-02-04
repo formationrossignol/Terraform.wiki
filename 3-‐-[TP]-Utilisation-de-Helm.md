@@ -57,7 +57,7 @@ service:
 
 Mettez à jour votre release avec ces valeurs
 ```bash
-helm upgrade my-nginx bitnami/nginx -f custom-values.yaml
+helm upgrade my-nginx bitnami/nginx -f custom-values.yaml -ns <nom-du-namespace>
 ```
 
 Vérifiez que les modifications ont été appliquées
