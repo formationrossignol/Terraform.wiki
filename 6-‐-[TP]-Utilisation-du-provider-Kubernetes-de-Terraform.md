@@ -162,7 +162,7 @@ kubectl get deployments -n demo-namespace
 kubectl get pods -n demo-namespace
 ```
 
-## Exposer le déploiement avec un Service
+## Exposer le déploiement avec un service
 
 Ajoutez une ressource `kubernetes_service` pour exposer l'application
 
