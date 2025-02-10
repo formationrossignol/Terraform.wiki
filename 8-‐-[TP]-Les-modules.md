@@ -1,0 +1,80 @@
+# TP : Utilisation des Modules dans Terraform
+
+## Création d'un module Terraform
+
+**Créez un dossier pour votre module**
+   ```bash
+   mkdir -p terraform/modules/instance
+   cd terraform/modules/instance
+   ```
+**Ajoutez les fichiers nécessaires**
+   - `main.tf` : définit les ressources du module.
+   - `variables.tf` : définit les variables d'entrée du module.
+   - `outputs.tf` : définit les valeurs de sortie du module.
+
+**Exemple de `main.tf` (création d'une instance AWS EC2)**
+   ```hcl
+   resource "aws_instance" "example" {
+     ami           = var.ami
+     instance_type = var.instance_type
+   }
+   ```
+
+**Exemple de `variables.tf`**
+   ```hcl
+   variable "ami" {
+     description = "ID de l'AMI"
+     type        = string
+   }
+
+   variable "instance_type" {
+     description = "Type de l'instance"
+     type        = string
+     default     = "t2.micro"
+   }
+   ```
+
+**Exemple de `outputs.tf`**
+   ```hcl
+   output "instance_id" {
+     description = "ID de l'instance EC2"
+     value       = aws_instance.example.id
+   }
+   ```
+## Utilisation du module dans un projet Terraform
+
+**Créez un projet Terraform parent**
+   ```bash
+   cd ../../
+   mkdir projet-terraform
+   cd projet-terraform
+   ```
+**Ajoutez un fichier `main.tf` et appelez le module**
+   ```hcl
+   module "instance" {
+     source        = "../modules/instance"
+     ami           = "ami-12345678"
+     instance_type = "t3.micro"
+   }
+   ```
+**Initialisez et appliquez Terraform**
+   ```bash
+   terraform init
+   terraform apply -auto-approve
+   ```
+**Vérifiez les sorties**
+   ```bash
+   terraform output
+   ```
+**Bonus :** Essayez d'ajouter d'autres ressources dans votre module, comme un groupe de sécurité ou un volume EBS.
+
+## Nettoyage des ressources
+
+**Détruisez les ressources créées**
+   ```bash
+   terraform destroy -auto-approve
+   ```
+**Supprimez les fichiers Terraform si nécessaire**
+   ```bash
+   rm -rf .terraform terraform.tfstate*
+   ```
