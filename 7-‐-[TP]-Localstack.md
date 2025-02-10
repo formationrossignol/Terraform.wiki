@@ -160,8 +160,16 @@ Si vous voulez supprimer l’infrastructure
 terraform destroy -auto-approve
 ```
 ## Poursuite : 
-* RDS - Simuler une base de données PostgreSQL ou MySQL
-* ECS - Simuler le déploiement de conteneurs
+* AWS Lambda : Prise en charge complète de la création, du déploiement et de l'invocation de fonctions Lambda.
+* Amazon S3 : Support pour les opérations CRUD sur les buckets et objets.
+* Amazon DynamoDB : Emulation des tables NoSQL avec support des opérations de lecture et d'écriture.
+* Amazon SQS : Gestion des files de messages avec support des opérations d'envoi et de réception.
+* Amazon SNS : Prise en charge des notifications et des abonnements.
+* Amazon Kinesis : Support pour les flux de données en temps réel.
+* AWS CloudFormation : Emulation de l'orchestration des ressources via des templates.
+* Amazon API Gateway : Support pour la création et la gestion d'API REST.
+* AWS Step Functions : Prise en charge des workflows d'orchestration de services.
+* AWS Secrets Manager : Gestion des secrets avec support des opérations de base.
 
 
 
