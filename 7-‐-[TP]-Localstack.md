@@ -7,7 +7,7 @@ Vérifier le bon fonctionnement de Localstack
 ```bash
 http://localhost:4566/_localstack/health
 ```
-## Utilisation du service EC2
+## Utilisation des services EC2 et S3
 Dans un dossier terraform-localstack-ec2-s3, créez un fichier `main.tf` 
 ```hcl
 provider "aws" {
