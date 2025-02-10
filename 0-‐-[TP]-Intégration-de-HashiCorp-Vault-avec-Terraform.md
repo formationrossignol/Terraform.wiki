@@ -1,3 +1,20 @@
+```mermaid
+graph TD;
+    A[Start] -->|Run Vault| B[Vault Server];
+    A -->|Run LocalStack| C[LocalStack];
+    B -->|Expose API| D[Vault API];
+    C -->|Simulate AWS| E[LocalStack AWS Services];
+    D -->|Store Secret| F[Vault KV Engine];
+    F -->|Retrieve Secret| G[Vault API];
+    G -->|Provide to Terraform| H[Terraform Provider];
+    H -->|Deploy Instance| I[AWS EC2 Instance via LocalStack];
+    I -->|Instance Running| J[Deployment Complete];
+    J -->|Cleanup| K[Destroy Resources];
+    K -->|Stop Vault| L[Vault Server Stopped];
+    K -->|Stop LocalStack| M[LocalStack Stopped];
+    K -->|Remove Files| N[Deleted Terraform Files];
+```
+
 ## Lancer Vault et LocalStack en local
 
 Exécuter Vault avec Docker
