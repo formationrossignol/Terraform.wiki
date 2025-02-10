@@ -159,7 +159,7 @@ Si vous voulez supprimer l’infrastructure
 ```bash
 terraform destroy -auto-approve
 ```
-## Poursuite : 
+## Poursuite (les services disponibles avec la version community)
 * AWS Lambda : Prise en charge complète de la création, du déploiement et de l'invocation de fonctions Lambda.
 * Amazon S3 : Support pour les opérations CRUD sur les buckets et objets.
 * Amazon DynamoDB : Emulation des tables NoSQL avec support des opérations de lecture et d'écriture.
