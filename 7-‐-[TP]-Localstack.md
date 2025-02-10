@@ -159,3 +159,10 @@ Si vous voulez supprimer l’infrastructure
 ```bash
 terraform destroy -auto-approve
 ```
+## Poursuite : 
+* RDS - Simuler une base de données PostgreSQL ou MySQL
+* ECS - Simuler le déploiement de conteneurs
+
+
+
+
