@@ -39,7 +39,6 @@ resource "aws_s3_bucket" "my_bucket" {
 output "bucket_name" {
   value = aws_s3_bucket.my_bucket.id
 }
-
 ```
 Déployer l'infrastructure
 ```bash
@@ -113,7 +112,49 @@ Récupérer un utilisateur
 ```bash
 aws --endpoint-url=http://localhost:4566 dynamodb get-item --table-name Users --key '{"user_id": {"S": "123"}}'
 ```
+Si vous voulez supprimer l’infrastructure
+```bash
+terraform destroy -auto-approve
+```
+## Utilisation du service SNS
+Dans un dossier terraform-localstack-sns, créez un fichier `main.tf` 
+```hcl
+provider "aws" {
+  region                      = "us-east-1"
+  access_key                  = "test"
+  secret_key                  = "test"
+  skip_credentials_validation = true
+  skip_metadata_api_check     = true
+  skip_requesting_account_id  = true
 
+  endpoints {
+    ec2 = "http://localhost:4566"
+  }
+}
+
+resource "aws_sqs_queue" "my_queue" {
+  name = "my-queue"
+}
+
+output "queue_url" {
+  value = aws_sqs_queue.my_queue.url
+}
+
+```
+Déployer l'infrastructure
+```bash
+terraform init
+terraform plan
+terraform apply -auto-approve
+```
+ Envoyer un message
+```bash
+aws --endpoint-url=http://localhost:4566 sqs send-message --queue-url $(terraform output -raw queue_url) --message-body "Message de test"
+```
+Lire les messages
+```bash
+aws --endpoint-url=http://localhost:4566 sqs receive-message --queue-url $(terraform output -raw queue_url)
+```
 Si vous voulez supprimer l’infrastructure
 ```bash
 terraform destroy -auto-approve
