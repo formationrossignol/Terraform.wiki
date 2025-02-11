@@ -113,7 +113,7 @@ terraform apply -auto-approve
 ```
 Ajout de données
 ```bash
-aws --endpoint-url=http://localhost:4566 dynamodb put-item --table-name Users --item '{"user_id": {"S": "123"}, "name": {"S": "Alice"}}'
+ aws --endpoint-url=http://localhost:4566 dynamodb put-item --table-name Users --item '{""user_id"": {""S"": ""123""}, ""name"": {""S"": ""Alice""}}'
 ```
 Attention à la région par défaut configurée, pour la retrouver
 ```
