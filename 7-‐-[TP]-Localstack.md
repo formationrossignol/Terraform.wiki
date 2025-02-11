@@ -121,7 +121,7 @@ cat ~/.aws/config
 ``` 
 Récupérer un utilisateur
 ```bash
-aws --endpoint-url=http://localhost:4566 dynamodb get-item --table-name Users --key '{"user_id": {"S": "123"}}'
+aws --endpoint-url=http://localhost:4566 dynamodb get-item --table-name Users --key '{""user_id"": {""S"": ""123""}}'
 ```
 Si vous voulez supprimer l’infrastructure
 ```bash
