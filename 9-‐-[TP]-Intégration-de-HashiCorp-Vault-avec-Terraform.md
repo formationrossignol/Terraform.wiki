@@ -19,7 +19,7 @@ graph TD;
 
 Exécuter Vault avec Docker
 ```powershell
-docker run --cap-add=IPC_LOCK -d --name vault -p 8200:8200 vault
+docker run --cap-add=IPC_LOCK -d --name vault -p 8200:8200 hashicorp/vault
 ```
 
 Exécuter LocalStack avec Docker
