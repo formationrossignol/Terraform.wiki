@@ -145,7 +145,7 @@ resource "kubernetes_deployment" "demo-deployment" {
           name  = "nginx"
           image = "nginx:1.21"
 
-          ports {
+          port {
             container_port = 80
           }
         }
