@@ -78,7 +78,7 @@ terraform destroy -auto-approve
 Dans un dossier terraform-localstack-dynamodb, créez un fichier `main.tf` 
 ```hcl
 provider "aws" {
-  region                      = "us-east-1"
+  region                      = "us-east-2"
   access_key                  = "test"
   secret_key                  = "test"
   skip_credentials_validation = true
