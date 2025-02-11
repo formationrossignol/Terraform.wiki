@@ -140,6 +140,7 @@ provider "aws" {
 
   endpoints {
     ec2 = "http://localhost:4566"
+    sqs = "http://localhost:4566"
   }
 }
 
@@ -150,6 +151,7 @@ resource "aws_sqs_queue" "my_queue" {
 output "queue_url" {
   value = aws_sqs_queue.my_queue.url
 }
+
 
 ```
 Déployer l'infrastructure
