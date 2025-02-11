@@ -69,6 +69,10 @@ provider "aws" {
      ami           = "ami-12345678"
      instance_type = "t3.micro"
    }
+
+output "instance_module" {
+    value = module.instance
+}
    ```
 **Initialisez et appliquez Terraform**
    ```bash
