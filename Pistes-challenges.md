@@ -197,7 +197,7 @@ resource "null_resource" "ansible_apply" {
 ---
 
 # Challenge : Gérer le cycle de vie des ressources Terraform
-
+```
 resource "aws_s3_bucket" "lifecycle_example" {
   bucket = "lifecycle-bucket"
 
@@ -205,7 +205,7 @@ resource "aws_s3_bucket" "lifecycle_example" {
     prevent_destroy = true
   }
 }
-
+```
 ---
 
 # Challenge : Déployer une architecture multi-containers
