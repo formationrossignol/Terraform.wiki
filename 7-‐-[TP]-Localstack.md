@@ -63,11 +63,11 @@ aws --endpoint-url=http://localhost:4566 ec2 describe-instances
 Uploader un fichier
 ```bash
 echo "Hello World" > test.txt
-aws --endpoint-url=http://localhost:4566 s3 cp test.txt s3://mon-bucket-local/
+aws --endpoint-url=http://localhost:4566 s3 cp test.txt s3://my-local-bucket/
 ```
 Lister les fichiers
 ```bash
-aws --endpoint-url=http://localhost:4566 s3 ls s3://mon-bucket-local/
+aws --endpoint-url=http://localhost:4566 s3 ls s3://my-local-bucket/
 ```
 Si vous voulez supprimer l’infrastructure
 ```bash
